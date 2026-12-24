@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}
+<h1 class="h4">Applications and prediction history</h1>
+<form class="input-group mb-3"><input name="q" value="{{ q }}" class="form-control" placeholder="Name, reference, programme or status"><button class="btn btn-primary">Search</button></form>
+<div class="table-responsive"><table class="table table-striped bg-white align-middle">
+<tr><th>Applicant</th><th>Marks</th><th>Prediction</th><th>Submitted</th><th>Status</th></tr>
+{% for r in rows %}<tr><td>{{ r.applicant_name }}<br><small>{{ r.applicant_ref }}</small></td>
+<td><small>{% for k,v in r.marks.items() %}{{ k }}: {{ v }}<br>{% endfor %}</small></td>
+<td>{{ r.prediction }}<br><small>{{ r.confidence }}%</small></td><td>{{ r.created_at }}<br><small>by {{ r.created_by }}</small></td>
+<td><form method="post" action="{{ url_for('review', app_id=r.id) }}"><input type="hidden" name="token" value="{{ session.token }}">
+<span class="badge text-bg-{{ 'success' if r.status=='Reviewed' else 'warning' }}">{{ r.status }}</span>
+<button name="status" value="{{ 'Pending' if r.status=='Reviewed' else 'Reviewed' }}" class="btn btn-sm btn-outline-secondary">Mark {{ 'pending' if r.status=='Reviewed' else 'reviewed' }}</button></form></td></tr>
+{% else %}<tr><td colspan="5">No applications found.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<form method="post" class="card card-body mx-auto" style="max-width:24rem">
+<h1 class="h4">Log in</h1><input type="hidden" name="token" value="{{ session.token }}">
+<label class="form-label w-100">Username<input name="username" class="form-control" required></label>
+<label class="form-label w-100">Password<input name="password" type="password" class="form-control" required></label>
+<button class="btn btn-primary">Log in</button></form>{% endblock %}
